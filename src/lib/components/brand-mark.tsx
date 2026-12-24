@@ -1,51 +1,19 @@
-'use client'
-
-/** Comwit symbol: two silhouettes and a blue gradient, with no background. */
-
-import { useId } from 'react'
-
-type BrandMarkProps = {
-  size?: number
-  className?: string
-}
-
-export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  const inner = Math.round(size * 0.72)
-  const gid = useId()
-  const frontId = `${gid}-front`
-  const backId = `${gid}-back`
+/** 열린 에어컨 날개와 그 아래로 휘는 바람 두 줄. 색은 글자색을 따른다. 탭 아이콘과 공유 이미지도 이 모양을 쓴다. */
+export function BrandMark({ className }: { className?: string }) {
   return (
-    <span
+    <svg
+      viewBox="0 0 40 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
-      className={`inline-flex items-center justify-center ${className ?? ''}`}
-      style={{
-        width: size,
-        height: size,
-      }}
+      className={className}
     >
-      <svg viewBox="0 0 24 24" width={inner} height={inner} fill="none">
-        <defs>
-          <linearGradient id={frontId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7EA3F5" />
-            <stop offset="100%" stopColor="#4A6DD8" />
-          </linearGradient>
-          <linearGradient id={backId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4C6CC4" />
-            <stop offset="100%" stopColor="#2E4A9C" />
-          </linearGradient>
-        </defs>
-
-        {/* Rear figure (left). */}
-        <circle cx="9" cy="7.5" r="2.8" fill={`url(#${backId})`} />
-        <path d="M4 20 C4 14.5 6 12.5 9 12.5 C12 12.5 14 14.5 14 20 Z" fill={`url(#${backId})`} />
-
-        {/* Front figure (right). */}
-        <circle cx="15" cy="7.5" r="2.8" fill={`url(#${frontId})`} />
-        <path
-          d="M10 20 C10 14.5 12 12.5 15 12.5 C18 12.5 20 14.5 20 20 Z"
-          fill={`url(#${frontId})`}
-        />
-      </svg>
-    </span>
+      <path d="M4 2h32v7.500a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" />
+      <path d="M8 22c5.500-3.600 9.500 3.200 15 .6 3.400-1.600 5.600-2.600 9-1.400" />
+      <path d="M13 29.500c4-2.600 7 2.200 11 .4 2.200-1 3.800-1.500 6-.9" />
+    </svg>
   )
 }

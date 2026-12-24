@@ -1,0 +1,110 @@
+/* 넓은 화면에서는 고르는 동안 걸리는 시간이 옆에 머문다. */
+.page {
+  display: grid;
+  gap: clamp(32px, 6vw, 110px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  padding: 0 var(--gutter) clamp(80px, 8vw, 140px);
+}
+.page > header {
+  position: sticky;
+  top: var(--bar);
+  display: flex;
+  height: calc(100svh - var(--bar));
+  max-height: 900px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  padding: clamp(44px, 5.4vw, 92px) 0 44px;
+}
+.page > header h1 {
+  font-size: clamp(50px, 6vw, 104px);
+}
+.page > header p {
+  display: grid;
+  margin-top: 1.6em;
+  font-size: 15px;
+}
+.page > header p a {
+  width: fit-content;
+  font-family: var(--font-air);
+  font-size: 26px;
+  font-weight: 300;
+}
+.page > header p span {
+  color: var(--ink-soft);
+}
+.page > form,
+.page > section {
+  padding-top: clamp(44px, 5.4vw, 92px);
+}
+
+.time > span {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.time strong {
+  display: block;
+  font-family: var(--font-air);
+  font-size: clamp(42px, 4.6vw, 78px);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.page > header .time p,
+.time p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+.time small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.waiting {
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+  margin-top: 40px;
+  object-fit: cover;
+}
+/* 양식 안의 것은 좁은 화면에서만 보인다. */
+.inline {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    gap: 0;
+    grid-template-columns: 100%;
+  }
+  .page > header {
+    position: static;
+    height: auto;
+    padding: 34px 0 30px;
+  }
+  .page > header h1 {
+    font-size: 50px;
+  }
+  .page > header .time,
+  .waiting {
+    display: none;
+  }
+  .page > form,
+  .page > section {
+    padding-top: 0;
+  }
+  .inline {
+    display: block;
+    background: var(--sky);
+    margin-top: 16px;
+    padding: 18px 20px;
+  }
+  .inline strong {
+    font-size: 38px;
+  }
+  .inline p {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+}

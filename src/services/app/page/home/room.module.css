@@ -1,0 +1,279 @@
+.section {
+  display: grid;
+  gap: clamp(32px, 4.4vw, 84px);
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2.5fr);
+  padding: clamp(80px, 8.6vw, 156px) 0 clamp(80px, 8.6vw, 156px) var(--gutter);
+}
+/* 제목은 위에, 고른 것과 걸리는 시간은 아래에 놓인다. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* 사진의 천장, 벽, 바닥 높이에 맞춰 세 줄로 단다. --meter 는 방 폭에서 1cm 가 차지하는 만큼이다. */
+.room {
+  --meter: calc(100cqw / 560);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1586 / 992;
+  container-type: inline-size;
+}
+.room picture,
+.room picture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.room > ul {
+  position: absolute;
+  display: flex;
+  justify-content: space-evenly;
+}
+.room .ceiling {
+  top: 6.5%;
+  right: 6%;
+  left: 6%;
+}
+.room .wall {
+  top: 36%;
+  right: 24%;
+  left: 7%;
+}
+.room .floor {
+  right: 5%;
+  bottom: 5.5%;
+}
+.room li {
+  width: calc(var(--width) * var(--meter));
+  min-width: 0;
+  flex-shrink: 1;
+}
+.unit {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+  gap: 12px;
+  outline-offset: 8px;
+}
+.figure {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.figure img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 9px #17324a33);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ceiling .figure img {
+  filter: drop-shadow(0 2px 4px #17324a40);
+}
+.floor .figure img {
+  filter: drop-shadow(0 10px 8px #17324a3d);
+}
+@media (hover: hover) {
+  .unit:hover img {
+    transform: translateY(-3px);
+  }
+}
+/* 누를 때마다 바람이 한 번 나온다. */
+.blow {
+  position: absolute;
+  z-index: 1;
+  top: 90%;
+  left: 10%;
+  width: 80%;
+  aspect-ratio: 100 / 70;
+  opacity: 0;
+  pointer-events: none;
+}
+.floor .blow {
+  top: 5%;
+  right: 100%;
+  left: auto;
+  width: 190%;
+  rotate: 72deg;
+}
+.figure path {
+  filter: blur(1px);
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-width: 3.4;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  background: #ffffffd9;
+  font-size: 15px;
+  gap: 8px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  padding: 6px 6px 6px 13px;
+  white-space: nowrap;
+}
+.name b {
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--sky-deep);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 5px;
+}
+.name svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.8;
+}
+.unit[data-picked='true'] .name {
+  background: var(--ink);
+  color: #fff;
+}
+.unit[data-picked='true'] b {
+  background: #fff;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.summary > p:only-child {
+  border-top: 1px solid var(--ink);
+  padding-top: 20px;
+}
+.summary > ul {
+  border-top: 1px solid var(--ink);
+  font-size: 17px;
+}
+.summary li {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+}
+.summary li button {
+  width: 44px;
+  height: 50px;
+  margin-right: -12px;
+}
+.summary li svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.5;
+}
+.summary [role='status'] {
+  margin-top: 28px;
+}
+.summary [role='status'] > span {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.summary strong {
+  display: block;
+  font-family: var(--font-air);
+  font-size: clamp(42px, 3.5vw, 58px);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+}
+.summary [role='status'] p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.actions a {
+  flex: 1;
+}
+.clear {
+  min-height: 48px;
+  font-size: 15px;
+  padding: 0 8px 0 14px;
+}
+.note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blow {
+    animation: blow 1.3s ease-out both;
+  }
+}
+@keyframes blow {
+  from {
+    opacity: 0;
+    translate: 0 -20%;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    translate: 0 34%;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    gap: 30px;
+    grid-template-columns: 100%;
+    padding: 76px 0;
+  }
+  /* 제목, 방, 고른 것 순서로 놓는다. */
+  .panel {
+    display: contents;
+  }
+  .panel h2,
+  .summary {
+    padding-inline: var(--gutter);
+  }
+  .summary {
+    order: 1;
+  }
+  .room {
+    --meter: calc(100cqw / 330);
+    aspect-ratio: 1024 / 1536;
+  }
+  .room .ceiling {
+    top: 8%;
+    right: 3%;
+    left: 3%;
+  }
+  .room .wall {
+    top: 35.5%;
+    right: 25%;
+    left: 4%;
+    justify-content: space-between;
+  }
+  .room .floor {
+    right: 6%;
+    bottom: 4%;
+  }
+  .name {
+    font-size: 14px;
+    gap: 6px;
+    padding: 5px 5px 5px 11px;
+  }
+  .unit {
+    gap: 10px;
+  }
+  .actions a {
+    height: 56px;
+  }
+}

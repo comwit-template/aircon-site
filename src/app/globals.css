@@ -2,16 +2,74 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 업체의 색. 다른 색을 쓰려면 여기부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
+:root {
+  /* 누르는 것. 흰 글씨가 읽히는 하늘색이다. */
+  --brand: #1f6ea6;
+  --brand-foreground: #ffffff;
+  --brand-strong: #175885;
+  --brand-ink: #134566;
+  --brand-surface: #e6f1f8;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 글씨, 옅은 글씨, 아주 옅은 하늘 바탕, 그보다 한 단계 짙은 하늘, 가는 선 */
+  --ink: #17324a;
+  --ink-soft: #52687a;
+  --sky: #eef4f9;
+  --sky-deep: #d3e4f0;
+  --hairline: #d6e1ea;
+  --paper: #ffffff;
+  --ring: #1f6ea6;
+  /* 달력과 시트는 단추가 많은 양식 위에 뜬다. 뒤가 비치지 않게 한다. */
+  --glass-panel-opacity: 0.98;
+  --glass-dense-opacity: 0.97;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-hairline: var(--hairline);
+  --color-paper: var(--paper);
+  --font-air: 'Outfit Variable', 'IBM Plex Sans KR', var(--font-pretendard), sans-serif;
+}
+
+/* 제목은 얇고 둥근 글꼴로 크게, 설명은 Pretendard 로 작게 쓴다. 중간 크기를 늘리지 않는다. */
+@utility type-hero {
+  font-family: var(--font-air);
+  font-size: clamp(50px, 7.3vw, 128px);
+  font-weight: 200;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+@utility type-title {
+  font-family: var(--font-air);
+  font-size: clamp(36px, 4.3vw, 74px);
+  font-weight: 200;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+@utility type-heading {
+  font-family: var(--font-air);
+  font-size: clamp(21px, 1.7vw, 28px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+@utility type-body {
+  font-size: clamp(16px, 1.12vw, 18px);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+}
+/* 짧은 구간 이름. 영어만 쓴다. */
+@utility type-label {
+  font-family: var(--font-air);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or

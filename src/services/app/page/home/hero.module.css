@@ -1,0 +1,155 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh - var(--bar), 62vw);
+  background: var(--sky);
+  isolation: isolate;
+}
+.hero picture,
+.hero img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.hero img {
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/*
+ * 바람이 지나간 자리. 바깥 틀은 왼쪽에서 들어오고 안의 사진은 같은 만큼 거꾸로 움직여 제자리에 있다.
+ * 옮기기만 하므로 휴대폰에서도 끊기지 않는다. 오른쪽 끝은 부드럽게 사라진다.
+ */
+.sweep {
+  --over: 1.4;
+  position: absolute;
+  overflow: hidden;
+  width: calc(100% * var(--over));
+  height: 100%;
+  inset: 0 auto auto 0;
+  mask-image: linear-gradient(90deg, #000 72%, transparent);
+}
+.sweep > div {
+  position: absolute;
+  inset: 0;
+}
+.sweep picture {
+  width: calc(100% / var(--over));
+}
+.wind {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: 78%;
+  opacity: 0;
+  pointer-events: none;
+}
+.wind path {
+  filter: blur(5px);
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.words {
+  position: relative;
+  padding: min(16.4vw, 31svh) var(--gutter) 60px;
+}
+.words h1 span {
+  display: block;
+}
+.words p {
+  margin: 1.5em 0 2.1em;
+  font-size: 17px;
+}
+.words p span {
+  border-left: 1px solid #17324a59;
+  color: var(--ink-soft);
+  margin-left: 0.9em;
+  padding-left: 0.9em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    transform: translateX(-100%);
+  }
+  .sweep > div {
+    transform: translateX(100%);
+  }
+  .hero[data-ready='true'] .sweep {
+    animation: sweep 2.6s 0.5s cubic-bezier(0.5, 0, 0.25, 1) forwards;
+  }
+  .hero[data-ready='true'] .sweep > div {
+    animation: hold 2.6s 0.5s cubic-bezier(0.5, 0, 0.25, 1) forwards;
+  }
+  .hero[data-ready='true'] .wind {
+    animation: gust 2.4s 0.55s cubic-bezier(0.45, 0, 0.5, 1) both;
+  }
+  .hero[data-ready='true'] h1 span {
+    animation: sway 1.9s 0.95s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .hero[data-ready='true'] h1 span + span {
+    animation-delay: 1.15s;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: none;
+  }
+}
+@keyframes hold {
+  to {
+    transform: none;
+  }
+}
+@keyframes gust {
+  from {
+    opacity: 0;
+    transform: translate(-45%, -8%);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(70%, 12%);
+  }
+}
+/* 바람이 닿으면 글씨가 살짝 밀렸다가 돌아온다. */
+@keyframes sway {
+  40% {
+    transform: translateX(16px) skewX(-5deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: calc(100svh - var(--bar) - var(--dock));
+  }
+  .hero img {
+    object-position: 50% 100%;
+  }
+  .words {
+    padding: max(33svh, 58vw) var(--gutter) 40px;
+  }
+  .words p {
+    display: grid;
+    margin: 1.1em 0 0;
+    font-size: 16px;
+    gap: 2px;
+  }
+  .words p span {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  /* 문의 단추는 아래 막대에 언제나 있다. */
+  .words a {
+    display: none;
+  }
+  .wind {
+    top: 24%;
+    width: 150%;
+  }
+}

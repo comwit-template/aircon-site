@@ -1,0 +1,69 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { Button } from '@/lib/components/ui/button'
+import { dayLabel, siteCopy, unitLine } from '@/lib/site'
+import { sampleSite } from '@/lib/site-mode'
+import { airButton, usePicked } from '@/services/app/_components'
+import type { SentInquiry } from '@/services/app/state/inquiry'
+
+const { form, units: words } = siteCopy
+
+export function ContactSent({
+  sent,
+  onReset,
+}: {
+  sent: SentInquiry
+  onReset(): void
+}) {
+  const { lines, time } = usePicked(sent.picks)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true })
+    title.current?.scrollIntoView({ block: 'center' })
+  }, [])
+  const rows = [
+    [form.picks.label, unitLine(lines.map(({ item, count }) => ({ name: item.name, count })))],
+    [words.time, time],
+    [form.note.label, sent.note],
+    [form.area.label, sent.area],
+    [form.place.label, sent.place],
+    [form.date.label, sent.wantedDate ? dayLabel(sent.wantedDate) : form.date.unknown],
+    [form.half.label, sent.half],
+    [form.photos.label, sent.photoCount ? `${sent.photoCount}장` : '없음'],
+    [form.phone.label, sent.phone],
+  ].filter(([, value]) => value)
+  return (
+    <section>
+      <h2 ref={title} tabIndex={-1} className="type-title outline-none">
+        {sampleSite ? '이렇게 접수돼요.' : '문의를 받았어요.'}
+      </h2>
+      <p className="type-body mt-[0.8em]">
+        {sampleSite
+          ? '견본 홈페이지라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
+          : '적어 주신 번호로 연락드릴게요.'}
+      </p>
+      {sent.failedPhotos ? (
+        <p role="alert" className="mt-3 text-[16px] text-destructive-strong">
+          사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
+        </p>
+      ) : null}
+      <dl className="mt-10 border-t border-ink text-[16px]">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-6 border-b border-hairline py-4">
+            <dt className="shrink-0 text-ink-soft">{label}</dt>
+            <dd className="text-right">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Button
+        variant="plain"
+        size="none"
+        className={`${airButton({ tone: 'line' })} mt-9`}
+        onClick={onReset}
+      >
+        다른 문의 하기
+      </Button>
+    </section>
+  )
+}
