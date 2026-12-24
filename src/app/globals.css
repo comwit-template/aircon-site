@@ -37,16 +37,24 @@
 /* 제목은 얇고 둥근 글꼴로 크게, 설명은 Pretendard 로 작게 쓴다. 중간 크기를 늘리지 않는다. */
 @utility type-hero {
   font-family: var(--font-air);
-  font-size: clamp(50px, 7.3vw, 128px);
+  font-size: clamp(60px, 8.8vw, 156px);
   font-weight: 200;
-  line-height: 1.14;
+  line-height: 1.02;
   letter-spacing: -0.045em;
 }
 @utility type-title {
   font-family: var(--font-air);
-  font-size: clamp(36px, 4.3vw, 74px);
+  font-size: clamp(44px, 5.2vw, 92px);
   font-weight: 200;
-  line-height: 1.2;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+/* 단계 이름이나 사례 제목처럼 한글로 적는 제목. */
+@utility type-subtitle {
+  font-family: var(--font-air);
+  font-size: clamp(32px, 3.5vw, 60px);
+  font-weight: 200;
+  line-height: 1.25;
   letter-spacing: -0.045em;
 }
 @utility type-heading {

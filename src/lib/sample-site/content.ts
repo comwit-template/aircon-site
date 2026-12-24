@@ -51,8 +51,8 @@ export const content: SiteContent = {
     hours: '월–토 오전 9시–오후 6시',
   },
   hero: {
-    headline: ['여름을 여는', '첫 바람'],
-    lead: '분해해서 씻는 에어컨 세척',
+    headline: ['Feels like', 'Sunday'],
+    lead: '일요일 오후처럼 맑은 바람, 분해해서 씻는 에어컨 세척',
     wide: { still: wide('hero-wide-closed'), open: wide('hero-wide-open') },
     tall: { still: tall('hero-tall-closed'), open: tall('hero-tall-open') },
   },
@@ -73,7 +73,8 @@ export const content: SiteContent = {
     ],
   },
   process: {
-    title: ['겉이 아니라', '속을 씻어요'],
+    title: ['Clean from', 'the inside'],
+    lead: '겉이 아니라 속을 씻어요.',
     cover: {
       title: '먼저 덮어 둡니다',
       body: '에어컨 아래 가구와 바닥에 비닐을 깔고, 물 받을 자리를 만든 뒤에 시작합니다. 세척하는 동안 방을 비우지 않으셔도 됩니다.',

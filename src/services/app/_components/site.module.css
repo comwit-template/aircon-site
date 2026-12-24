@@ -150,6 +150,18 @@
   line-height: 1.5;
 }
 
+/* 이름을 화면 폭에 맞춰 얇고 크게 적는다. 글자 수가 달라져도 한 줄에 들어간다. */
+.wordmark {
+  overflow: hidden;
+  font-family: var(--font-air);
+  font-size: min(calc((100vw - var(--gutter) * 2) / var(--letters)), 24vw);
+  font-weight: 100;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  padding: clamp(60px, 7vw, 124px) var(--gutter) 0;
+  white-space: nowrap;
+}
+
 .footer {
   display: flex;
   align-items: flex-start;
@@ -159,9 +171,6 @@
   gap: 40px;
   line-height: 1.8;
   padding: 58px var(--gutter);
-}
-.footer .brand {
-  color: var(--ink);
 }
 .footer a:hover {
   color: var(--ink);

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { siteCopy, type InquiryInput } from '@/lib/site'
-import { useContent } from '@/services/app/_components'
+import { Title, useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { ContactForm } from './contact-form'
 import { ContactSent } from './contact-sent'
@@ -17,7 +17,7 @@ export default function ContactPage() {
     <div className={styles.page}>
       <header>
         <div>
-          <h1 className="type-hero">{siteCopy.nav.contact}</h1>
+          <Title as="h1" lines={siteCopy.titles.contact} lead={siteCopy.nav.contact} />
           <p>
             <a href={`tel:${company.phone}`}>{company.phone}</a>
             <span>{company.hours}</span>

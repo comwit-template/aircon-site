@@ -16,9 +16,6 @@
   align-self: start;
   padding: clamp(44px, 5.4vw, 92px) 0 44px;
 }
-.page > header h1 {
-  font-size: clamp(50px, 6vw, 104px);
-}
 .page > header p {
   display: grid;
   margin-top: 1.6em;
@@ -82,9 +79,6 @@
     position: static;
     height: auto;
     padding: 34px 0 30px;
-  }
-  .page > header h1 {
-    font-size: 50px;
   }
   .page > header .time,
   .waiting {

@@ -8,14 +8,23 @@ export const siteCopy = {
     works: '세척 전후',
     contact: '예약 문의',
   },
+  /** 화면의 큰 제목. 영어는 여기와 업체 이름에만 쓰고, 뜻은 바로 아래에 한국어로 적는다. */
+  titles: {
+    units: ["What's in", 'your room?'],
+    works: ['Before', '& after'],
+    process: ['Process'],
+    times: ['How long', 'it takes'],
+    contact: ['Book', 'a visit'],
+  },
   /** 사례 사진의 단계. 첫 번째가 전, 마지막이 후로 비교된다. */
   stages: ['세척 전', '세척 중', '세척 후'],
   before: '전',
   after: '후',
   units: {
-    title: ['우리 집', '에어컨 고르기'],
-    /** 고르기 전에 나오는 말. */
+    /** 제목 아래에 나오는 말. */
+    lead: '우리 집 에어컨 고르기',
     invite: '있는 것을 눌러 담아 보세요.',
+    each: '한 대에 걸리는 시간',
     unit: '대',
     time: '걸리는 시간',
     ask: '이대로 예약 문의',

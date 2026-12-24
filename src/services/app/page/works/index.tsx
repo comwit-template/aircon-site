@@ -7,7 +7,7 @@ import { PageTitle } from '@/services/app/_components'
 export default function WorksPage({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageTitle>{siteCopy.nav.works}</PageTitle>
+      <PageTitle lines={siteCopy.titles.works} lead={siteCopy.nav.works} />
       <section className="px-(--gutter) pb-[clamp(80px,9vw,160px)]">{children}</section>
     </>
   )

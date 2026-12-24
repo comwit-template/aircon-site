@@ -1,9 +1,14 @@
 'use client'
 
+import type { CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 import { sampleSite } from '@/lib/site-mode'
-import { Brand, useContent } from '@/services/app/_components'
+import { useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
+
+/** 글자 크기를 1로 봤을 때 이름의 대강 폭. 한글은 넓고 빈칸은 좁다. */
+const widthOf = (name: string) =>
+  [...name].reduce((sum, letter) => sum + (/[가-힣]/.test(letter) ? 0.94 : letter === ' ' ? 0.24 : 0.6), 0)
 
 export function Footer() {
   const pathname = usePathname()
@@ -31,8 +36,14 @@ export function Footer() {
           </div>
         </div>
       )}
+      <p
+        className={styles.wordmark}
+        style={{ '--letters': widthOf(company.name) } as CSSProperties}
+      >
+        {company.name}
+      </p>
       <div className={styles.footer}>
-        <Brand />
+        <p>{company.area}</p>
         <address>
           <p>
             <span>대표 {company.owner}</span>

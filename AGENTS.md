@@ -34,33 +34,37 @@ You help non-developer users build a Comwit project through voice/chat.
   >
   > 상호:
   > 하는 일:
-  > 전화번호:
+  > 전화번호와 이메일:
   > 주소와 전화받는 시간:
   > 다니는 지역:
-  > 맡는 에어컨 종류와 한 대에 걸리는 시간:
+  > 맡는 에어컨 종류와 가격:
+  > 한 대에 걸리는 시간과 하루에 일하는 시간:
   > 원하는 색이나 분위기:
   >
   > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 세척 사례를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약 문의를 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- That message, filled in or not, "DB 연동해줘", "스토리지 연동해줘", or a request to receive
-  inquiries or edit the homepage in the admin all mean the whole `open-site` skill: fit the
-  site to the company, connect both, copy the content with `pnpm seed:site`, prepare the admin,
-  switch and publish.
+- That message, filled in or not, or "우리 업체에 맞게 바꿔 줘" means the whole `open-site`
+  skill: fit the site to the company, then connect. "DB 연동해줘", "스토리지 연동해줘", or a
+  request to receive inquiries or edit the homepage in the admin starts at its connect steps:
+  copy with `pnpm seed:site`, prepare the admin, switch and publish.
 - Never add a second mock path, and never add a message or email service for new inquiries
   unless the user asks for one.
-- Never write a mould removal or sterilisation rate, a health effect, a maker's name or logo,
-  or a price. The time is only a guess and `units.note` says so.
+- Never write a mould removal or sterilisation rate, a health effect, or a maker's name or
+  logo. Show a price only when the owner gave it. The time is only a guess and `units.note`
+  says so.
+- Large titles are English and short, with their Korean meaning in one line below. Body text,
+  menus and buttons are Korean.
 
 | Change | File |
 | --- | --- |
 | Company details, first screen, unit kinds and minutes, steps, works | `src/lib/sample-site/content.ts` (sample), the admin (live) |
-| Words of the trade: menu names, form choices, consent | `src/lib/site/copy.ts` |
+| English titles, menu names, form choices, consent | `src/lib/site/copy.ts` |
 | Colours and large type | `src/app/globals.css` |
 | First screen, breeze and room layout | `src/services/app/page/home/` |
 | Time wording and rounding | `src/lib/site/units.ts` (tests in `tests/units.test.ts`) |
 | New unit picture | `docs/photos.md`, `node scripts/cutout.mjs` |
-| Logo | `src/lib/components/brand-mark.tsx`, `src/app/icon.png`, `public/og.png` |
+| Logo | `src/lib/components/brand-mark.tsx`, `pnpm brand:icons`, `docs/brand/og.html` → `public/og.png` |
 | Shape and limits of the content | `src/lib/site/index.ts` (then the schema and a migration) |
 
 ---

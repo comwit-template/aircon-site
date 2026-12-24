@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { siteCopy } from '@/lib/site'
-import { useContent } from '@/services/app/_components'
+import { Title, useContent } from '@/services/app/_components'
 import styles from './home.module.css'
 
 export function Process() {
@@ -11,11 +11,7 @@ export function Process() {
   return (
     <section className={styles.process}>
       <header>
-        <h2 className="type-title">
-          {process.title[0]}
-          <br />
-          {process.title[1]}
-        </h2>
+        <Title lines={process.title} lead={process.lead} />
         <Link href="/process">
           {siteCopy.nav.process} 보기
           <ArrowRightIcon />

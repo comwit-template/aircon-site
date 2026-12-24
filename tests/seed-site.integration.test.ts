@@ -39,6 +39,7 @@ const photos = (): Record<string, ImageAsset> =>
   )
 const local = <T>(value: T): T =>
   JSON.parse(JSON.stringify(value).replaceAll('https://assets.invalid', ''))
+const [edited, removed] = [sampleData.works[0].id, sampleData.works.at(-1)!.id]
 const first = { page: 1, limit: 3 }
 const all = { page: 1, limit: 24 }
 
@@ -56,14 +57,14 @@ it('다시 실행해도 주인이 고치고 지운 것을 그대로 둔다', asy
   await seedSite(photos())
   const content = (await siteRepository.find())!
   await siteRepository.save({ ...content, company: { ...content.company, name: '우리 업체' } })
-  const { id, ...cafe } = (await work.find('cafe-four'))!
+  const { id, ...cafe } = (await work.find(edited))!
   await workRepository.update(id, { ...cafe, title: '고친 제목' })
-  await workRepository.remove('studio-window')
+  await workRepository.remove(removed)
 
   expect(await seedSite(photos())).toEqual({ added: 0, siteKept: true })
   expect((await site.find())!.company.name).toBe('우리 업체')
-  expect((await work.find('cafe-four'))!.title).toBe('고친 제목')
-  expect(await work.find('studio-window')).toBeNull()
+  expect((await work.find(edited))!.title).toBe('고친 제목')
+  expect(await work.find(removed)).toBeNull()
 })
 
 it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () => {
@@ -84,10 +85,10 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
 
 it('숨긴 사례는 고객 화면에 나오지 않는다', async () => {
   await seedSite(photos())
-  const { id, ...cafe } = (await work.find('cafe-four'))!
+  const { id, ...cafe } = (await work.find(edited))!
   await workRepository.update(id, { ...cafe, published: false })
-  expect(await work.find('cafe-four')).toBeNull()
-  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain('cafe-four')
+  expect(await work.find(edited)).toBeNull()
+  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain(edited)
   expect((await workRepository.findAll({ publishedOnly: false }, all)).total).toBe(
     sampleData.works.length,
   )

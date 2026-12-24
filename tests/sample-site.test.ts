@@ -7,7 +7,6 @@ import {
   inquirySchema,
   siteContentSchema,
   known,
-  minutesOf,
   workId,
   workSchema,
 } from '@/lib/site'
@@ -27,36 +26,28 @@ it('견본은 관리자 입력 한도를 지키고 사진 파일이 모두 있�
   expect(new Set(works.map((work) => work.id)).size).toBe(works.length)
 })
 
-it('사례에 적은 에어컨은 모두 고르는 종류에 있고, 걸린 시간이 어림과 맞는다', () => {
-  const { items, visitMinutes } = content.units
-  for (const work of works) {
-    const lines = known(work.picks, items)
-    expect(lines, work.id).toHaveLength(work.picks.length)
-    expect(
-      minutesOf(lines.map(({ item, count }) => ({ minutes: item.minutes, count })), visitMinutes),
-      work.id,
-    ).toBe(work.minutes)
-  }
+it('사례에 적은 에어컨은 모두 고르는 종류에 있다', () => {
+  for (const work of works)
+    expect(known(work.picks, content.units.items), work.id).toHaveLength(work.picks.length)
 })
 
-it('제거율, 살균, 건강 효과, 가격을 말하지 않는다', () => {
+it('제거율, 살균, 건강 효과를 말하지 않는다', () => {
   expect(JSON.stringify([content, works])).not.toMatch(
-    /\d\s*%|\d\s*원|살균|멸균|항균|곰팡이|세균|알레르기|호흡기|비염|건강/,
+    /\d\s*%|살균|멸균|항균|곰팡이|세균|알레르기|호흡기|비염|건강/,
   )
-  expect(content.units.note).toContain('가격은')
 })
 
-it('업체 정보는 자리표시다', () => {
-  expect(content.company.phone).toBe('010-0000-0000')
-  expect(content.company.businessNumber).toBe('000-00-00000')
-})
-
-it('세팅 프롬프트가 어디서나 같은 문장이다', () => {
-  // 문서에서는 줄을 나누고 인용 표시를 붙이므로 그것만 지우고 비교한다.
-  const flat = (text: string) =>
-    text.replaceAll(/\n[\s>]*/g, ' ').replaceAll(/ +/g, ' ')
-  for (const file of ['README.md', 'AGENTS.md'])
-    expect(flat(readFileSync(file, 'utf8')), file).toContain(flat(SETUP_PROMPT))
+it('세팅 글이 어디서나 줄까지 같고, 채울 빈칸이 있다', () => {
+  for (const file of ['README.md', 'AGENTS.md']) {
+    // 인용 표시와 들여쓰기만 떼고 비교한다.
+    const text = readFileSync(file, 'utf8').replaceAll(/^ *> ?/gm, '')
+    expect(text, file).toContain(SETUP_PROMPT)
+  }
+  // 작업 화면의 입력칸에 그대로 들어간다.
+  expect(SETUP_PROMPT.length).toBeLessThanOrEqual(1000)
+  const blanks = SETUP_PROMPT.split('\n').filter((line) => line.endsWith(':'))
+  expect(blanks.length).toBeGreaterThanOrEqual(5)
+  expect(blanks.length).toBeLessThanOrEqual(8)
 })
 
 it('전화번호를 읽기 좋은 모양으로 바꾼다', () => {

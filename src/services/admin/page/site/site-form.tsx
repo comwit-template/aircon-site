@@ -132,6 +132,13 @@ export function SiteForm({ content }: { content: SiteContent }) {
               />
             </TextField>
           ))}
+          <TextField label="제목 아래 한 줄" className="sm:col-span-2" required>
+            <Input
+              value={process.lead}
+              maxLength={40}
+              onChange={(event) => patch('process', { lead: event.target.value })}
+            />
+          </TextField>
         </div>
         <div className="grid gap-4 border-b border-border pb-6 sm:grid-cols-[180px_1fr]">
           <PhotoField

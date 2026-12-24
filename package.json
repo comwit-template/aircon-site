@@ -26,6 +26,7 @@
     "test": "vitest run",
     "seed:site": "node scripts/run-server-script.mjs seed:site",
     "admin:create": "node scripts/run-server-script.mjs admin:create",
+    "brand:icons": "node scripts/brand-icons.mjs",
     "admin:path": "node .agents/scripts/setup-admin-path.mjs"
   },
   "dependencies": {

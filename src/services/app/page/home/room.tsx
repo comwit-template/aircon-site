@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRightIcon, MinusIcon, PlusIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy, unitSpots, type Unit, type UnitSpot } from '@/lib/site'
-import { airButton, useContent, usePicked } from '@/services/app/_components'
+import { airButton, Title, useContent, usePicked } from '@/services/app/_components'
 import styles from './room.module.css'
 
 const copy = siteCopy.units
@@ -18,11 +18,7 @@ export function Room() {
   return (
     <section className={styles.section}>
       <div className={styles.panel}>
-        <h2 className="type-title">
-          {copy.title[0]}
-          <br />
-          {copy.title[1]}
-        </h2>
+        <Title lines={siteCopy.titles.units} lead={copy.lead} />
         <div className={styles.summary} data-picked={count > 0}>
           {count ? (
             <>

@@ -3,15 +3,17 @@ import { sampleData } from '../../../src/lib/sample-site'
 import { known, minutesOf, timeAmount, unitLine, type InquiryStatus } from '../../../src/lib/site'
 import type { AdminInquiryAPI, InquiryItem } from '../../../src/services/admin/api/inquiry'
 
-const photosOf = (id: string) =>
-  sampleData.works.find((work) => work.id === id)!.photos.slice(0, 1).map((photo) => photo.image)
+// 업체마다 바꾸는 견본에서 순서로 골라 쓴다. 종류나 사례가 줄어도 비지 않는다.
+const { works } = sampleData
+const photosOf = (index: number) =>
+  works[index % works.length].photos.slice(0, 1).map((photo) => photo.image)
 
 // 연락처는 모두 자리표시다. 서버와 같은 함수로 문장을 만들 수 없어(server-only) 여기서 적는다.
 const { items, visitMinutes, dayMinutes } = sampleData.content.units
 const row = (
   id: string,
   status: InquiryStatus,
-  counts: Record<string, number>,
+  counts: number[],
   [area, place, dateLabel]: [string, string, string],
   createdLabel: string,
   createdAtLabel: string,
@@ -19,7 +21,7 @@ const row = (
   note = '',
 ): InquiryItem => {
   const lines = known(
-    Object.entries(counts).map(([item, count]) => ({ id: item, count })),
+    items.flatMap(({ id: item }, index) => (counts[index] ? [{ id: item, count: counts[index] }] : [])),
     items,
   ).map(({ item, count }) => ({
     id: item.id, name: item.name, image: item.image.thumb!, minutes: item.minutes, count,
@@ -32,13 +34,13 @@ const row = (
   }
 }
 const samples = (): InquiryItem[] => [
-  row('1', 'new', { wall: 2, stand: 1 }, ['서울 마포구', '집', '1월 5일 (화) · 오전'], '12분 전', '2026. 12. 24. 10:18', photosOf('living-wall'), '스탠드는 거실 창 옆에 있어요.'),
-  row('2', 'new', { 'four-way': 2 }, ['서울 성동구', '가게', '1월 7일 (목) · 오전'], '2시간 전', '2026. 12. 24. 08:31', photosOf('cafe-four'), '문 열기 전에 끝났으면 해요.'),
-  row('3', 'new', {}, ['경기 안양시', '사무실', '아직 안 정했어요 · 상관없어요'], '어제', '2026. 12. 23. 19:02', [], '이동식 에어컨 한 대'),
-  row('4', 'talking', { 'one-way': 3 }, ['경기 하남시', '집', '1월 8일 (금) · 오전'], '어제', '2026. 12. 23. 11:40', photosOf('bedroom-one')),
-  row('5', 'talking', { 'four-way': 5 }, ['경기 안양시', '학원 · 학교', '1월 11일 (월) · 상관없어요'], '3일 전', '2026. 12. 21. 15:27', photosOf('office-four')),
-  row('6', 'done', { window: 1 }, ['서울 관악구', '집', '12월 19일 (토) · 오후'], '1주 전', '2026. 12. 16. 14:05', photosOf('studio-window')),
-  row('7', 'done', { stand: 1, wall: 1 }, ['경기 고양시', '집', '12월 11일 (금) · 오전'], '2주 전', '2026. 12. 9. 09:52', photosOf('family-stand')),
+  row('1', 'new', [2, 1], ['서울 마포구', '집', '1월 5일 (화) · 오전'], '12분 전', '2026. 12. 24. 10:18', photosOf(0), '스탠드는 거실 창 옆에 있어요.'),
+  row('2', 'new', [0, 0, 0, 2], ['서울 성동구', '가게', '1월 7일 (목) · 오전'], '2시간 전', '2026. 12. 24. 08:31', photosOf(1), '문 열기 전에 끝났으면 해요.'),
+  row('3', 'new', [], ['경기 안양시', '사무실', '아직 안 정했어요 · 상관없어요'], '어제', '2026. 12. 23. 19:02', [], '이동식 에어컨 한 대'),
+  row('4', 'talking', [0, 0, 3], ['경기 하남시', '집', '1월 8일 (금) · 오전'], '어제', '2026. 12. 23. 11:40', photosOf(3)),
+  row('5', 'talking', [0, 0, 0, 5], ['경기 안양시', '학원 · 학교', '1월 11일 (월) · 상관없어요'], '3일 전', '2026. 12. 21. 15:27', photosOf(5)),
+  row('6', 'done', [0, 0, 0, 0, 1], ['서울 관악구', '집', '12월 19일 (토) · 오후'], '1주 전', '2026. 12. 16. 14:05', photosOf(4)),
+  row('7', 'done', [1, 1], ['경기 고양시', '집', '12월 11일 (금) · 오전'], '2주 전', '2026. 12. 9. 09:52', photosOf(2)),
 ]
 let rows = samples()
 

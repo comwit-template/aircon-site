@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, within } from 'storybook/test'
+import { sampleData } from '../../../src/lib/sample-site'
 import Page from '../../../src/services/app/page/home'
 
 const meta = {
@@ -16,9 +17,9 @@ export const Picked: Story = {
   name: '에어컨을 고른 뒤',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    for (const name of ['벽걸이 담기', '스탠드 담기'])
-      await userEvent.click(await canvas.findByRole('button', { name }))
+    for (const { name } of sampleData.content.units.items.slice(0, 2))
+      await userEvent.click(await canvas.findByRole('button', { name: `${name} 담기` }))
     await expect(await canvas.findByText('이대로 예약 문의')).toBeVisible()
-    await expect(canvas.getByText('4시간 반쯤')).toBeVisible()
+    await expect(canvas.getByRole('status')).toHaveTextContent('쯤')
   },
 }

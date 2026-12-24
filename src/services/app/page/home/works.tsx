@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy, workLine } from '@/lib/site'
-import { airButton, ComparePhoto } from '@/services/app/_components'
+import { airButton, ComparePhoto, Title } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
@@ -20,7 +20,7 @@ export function Works() {
     <section className={styles.works}>
       <ComparePhoto key={shown.id} work={shown} />
       <div>
-        <h2 className="type-title">{siteCopy.nav.works}</h2>
+        <Title lines={siteCopy.titles.works} lead={siteCopy.nav.works} />
         <ul>
           {items.map((item, index) => (
             <li key={item.id}>

@@ -102,6 +102,8 @@ export const siteContentSchema = z.object({
   }),
   process: z.object({
     title: z.tuple([line(20), line(20)]),
+    /** 제목 아래의 한 줄. */
+    lead: line(40),
     /** 시작하기 전에 덮어 두는 것. */
     cover: z.object({ title: line(30), body: line(160), image: photoSchema }),
     steps: z

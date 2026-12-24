@@ -137,7 +137,9 @@
     display: grid;
     margin: 1.1em 0 0;
     font-size: 16px;
-    gap: 2px;
+    max-width: 13.5em;
+    gap: 6px;
+    text-wrap: balance;
   }
   .words p span {
     border: 0;

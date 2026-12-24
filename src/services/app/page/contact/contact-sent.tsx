@@ -35,7 +35,7 @@ export function ContactSent({
   ].filter(([, value]) => value)
   return (
     <section>
-      <h2 ref={title} tabIndex={-1} className="type-title outline-none">
+      <h2 ref={title} tabIndex={-1} className="type-subtitle outline-none">
         {sampleSite ? '이렇게 접수돼요.' : '문의를 받았어요.'}
       </h2>
       <p className="type-body mt-[0.8em]">

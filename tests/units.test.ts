@@ -1,8 +1,12 @@
 import { expect, it } from 'vitest'
 import { clock, countOf, duration, finishLine, known, minutesOf, timeAmount } from '@/lib/site'
-import { sampleData } from '@/lib/sample-site'
 
-const { items, visitMinutes, dayMinutes, morning, afternoon } = sampleData.content.units
+// 업체마다 바꾸는 견본에 기대지 않는다.
+const items = [
+  { id: 'wall', minutes: 90 },
+  { id: 'stand', minutes: 150 },
+]
+const [visitMinutes, dayMinutes, morning, afternoon] = [30, 480, 9, 13]
 const minutes = (counts: Record<string, number>) =>
   minutesOf(
     known(

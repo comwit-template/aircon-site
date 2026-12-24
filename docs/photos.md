@@ -17,7 +17,7 @@
 - 벽걸이, 스탠드, 창문형은 정면에서, 천장형은 방에 서서 앞쪽 천장을 올려다본 모습이어야 방 사진에 자연스럽게 달립니다.
 - 종류를 더하려면 그림을 만들고 `src/lib/sample-site/content.ts`의 `units.items`에 자리, 폭, 시간을 적습니다. 연결한 뒤에는 관리자의 에어컨과 시간에서 넣습니다.
 - 빈 방 사진은 천장이 위쪽 4분의 1, 바닥이 아래쪽 5분의 1쯤이어야 합니다. 비율이 다르면 `src/services/app/page/home/room.module.css`의 세 줄 높이도 바꿉니다.
-- 빈 방 두 장은 조금 밝게, 창문 유리는 조금 옅게 색을 보정했습니다.
+- 빈 방 두 장은 조금 밝게, 창문 유리는 조금 옅게, 볕 든 거실은 조금 희게 색을 보정했습니다.
 
 ## 첫 화면 거실 (`hero`)
 
@@ -182,3 +182,23 @@
 **확인**
 
 > Photorealistic interior photograph, natural Korean home, soft late-summer afternoon daylight, airy high-key exposure, palette of clean white, very pale sky blue and pale oak, true-to-life colors, real material texture. Every appliance is plain and completely unbranded. No readable text, letters, numbers, logos, stickers or watermarks anywhere. LANDSCAPE 4:3. Only the hands and forearms of one adult Korean technician are visible: thin light-blue nitrile gloves, plain white short-sleeve work shirt, natural correct hands with five fingers. No face. An open palm is held just below the open louver of a running clean white wall-mounted air conditioner to feel the air, and the sheer white curtain beside it floats on the breeze.
+
+## 첫 화면에 볕 넣기 (`hero`)
+
+위에서 만든 첫 화면 네 장을 다시 붙여 일요일 오후의 볕을 넣은 것이 지금 쓰는 사진입니다.
+
+**넓은 화면, 바람 불기 전**
+
+> LANDSCAPE, same size as the first attached photo. This is an edit of the attached photo: keep EXACTLY the same camera position, framing, crop, aspect ratio and pixel positions of the air conditioner, sofa, cushion, table, glass, olive tree, pot, window and curtains. The upper-left area of the wall right below the air conditioner stays plain, evenly lit and very light so that dark text can sit on it. No people, no text, no logos. (first attached photo: louver CLOSED, curtains hanging still.) It is now a slow, sunny late Sunday afternoon. Clear warm natural sunlight streams in from the big window on the right: soft-edged window-pane shaped patches of pale golden light and delicate olive-leaf and curtain-fold shadows fall diagonally across the lower and right half of the white wall, over the sofa seat and cushion and onto the oak floor. The sheer curtains glow with backlight. The whole room feels bright, clean, calm and warm-white (no longer cold blue-grey), like an editorial interiors magazine photograph; gentle contrast, true whites, no orange cast, no lens flare, no haze.
+
+**넓은 화면, 바람이 지나간 뒤**
+
+> LANDSCAPE. This is an edit of the attached photo: keep EXACTLY the same camera position, framing, crop, aspect ratio and pixel positions of the air conditioner, sofa, cushion, table, glass, olive tree, pot, window and curtains. The upper-left area of the wall right below the air conditioner stays plain, evenly lit and very light so that dark text can sit on it. No people, no text, no logos. Use identical sunlight, shadows and color as the first new image of this pair, so the two photos line up perfectly when overlaid. Only two things differ from it: the air conditioner louver flap is swung OPEN with the slim dark outlet visible, and the sheer curtains billow generously into the room exactly as in the second attached photo.
+
+**휴대폰, 바람 불기 전**
+
+> PORTRAIT, same size as the first attached photo. This is an edit of the attached photo: keep EXACTLY the same camera position, framing, crop, aspect ratio and pixel positions of the air conditioner, sofa, cushion, table, glass, olive tree, pot, window and curtains. The upper-left area of the wall right below the air conditioner stays plain, evenly lit and very light so that dark text can sit on it. No people, no text, no logos. (first attached photo: louver CLOSED, curtains hanging still.) It is now a slow, sunny late Sunday afternoon. Clear warm natural sunlight streams in from the big window on the right: soft-edged window-pane shaped patches of pale golden light and delicate olive-leaf and curtain-fold shadows fall diagonally across the lower and right half of the white wall, over the sofa seat and cushion and onto the oak floor. The sheer curtains glow with backlight. The whole room feels bright, clean, calm and warm-white (no longer cold blue-grey), like an editorial interiors magazine photograph; gentle contrast, true whites, no orange cast, no lens flare, no haze.
+
+**휴대폰, 바람이 지나간 뒤**
+
+> PORTRAIT. This is an edit of the attached photo: keep EXACTLY the same camera position, framing, crop, aspect ratio and pixel positions of the air conditioner, sofa, cushion, table, glass, olive tree, pot, window and curtains. The upper-left area of the wall right below the air conditioner stays plain, evenly lit and very light so that dark text can sit on it. No people, no text, no logos. Use identical sunlight, shadows and color as the first new image of this pair, so the two photos line up perfectly when overlaid. Only two things differ from it: the air conditioner louver flap is swung OPEN with the slim dark outlet visible, and the sheer curtains billow generously into the room exactly as in the second attached photo.

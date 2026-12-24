@@ -39,13 +39,27 @@ const input: InquiryInput = {
   agreed: true,
 }
 const page = { page: 1, limit: 20 }
+// 업체마다 바꾸는 견본에 기대지 않게 종류와 시간은 여기서 정한다.
+const [unit] = sampleData.content.units.items
+const content = {
+  ...sampleData.content,
+  units: {
+    ...sampleData.content.units,
+    visitMinutes: 30,
+    dayMinutes: 480,
+    items: [
+      { ...unit, id: 'wall', name: '벽걸이', minutes: 90 },
+      { ...unit, id: 'stand', name: '스탠드', minutes: 150 },
+    ],
+  },
+}
 let close: () => void
 beforeEach(async () => {
   const local = await openLocalDb()
   context.db = local.db
   context.admin = true
   close = local.close
-  await siteRepository.save(sampleData.content)
+  await siteRepository.save(content)
   storage.deleteObject.mockResolvedValue(undefined)
   storage.createPresignedUploadUrl.mockImplementation(
     async (name: string, _type: string, path: string) => ({
@@ -133,13 +147,12 @@ it('없는 종류는 받지 않고, 관리자가 종류를 고쳐도 지난 문�
     inquiry.create({ ...input, picks: [{ id: 'spaceship', count: 1 }] }, []),
   ).rejects.toThrow('다시 골라')
   const { id } = await inquiry.create(input, [])
-  const { units, ...content } = sampleData.content
   await adminSite.save({
     ...content,
     units: {
-      ...units,
+      ...content.units,
       visitMinutes: 0,
-      items: units.items.map((item) => ({ ...item, name: '바뀐 이름', minutes: 300 })),
+      items: content.units.items.map((item) => ({ ...item, name: '바뀐 이름', minutes: 300 })),
     },
   })
   const saved = (await inquiryRepository.findById(id))!
@@ -172,11 +185,11 @@ it('로그인하지 않으면 관리자 API가 모두 막힌다', async () => {
     () => adminInquiry.setStatus(id, 'done'),
     () => adminInquiry.remove(id),
     () => adminWork.findAll(page),
-    () => adminWork.find('cafe-four'),
+    () => adminWork.find('any-work'),
     () => adminWork.save(null, workInput),
-    () => adminWork.remove('cafe-four'),
+    () => adminWork.remove('any-work'),
     () => adminSite.find(),
-    () => adminSite.save(sampleData.content),
+    () => adminSite.save(content),
     () => media.prepare('image/webp'),
   ])
     await expect(call()).rejects.toThrow('관리자 로그인')

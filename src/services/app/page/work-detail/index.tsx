@@ -29,7 +29,7 @@ export default function WorkDetail() {
           <ArrowLeftIcon />
           {siteCopy.nav.works}
         </Link>
-        <h1 className="type-title">{item.title}</h1>
+        <h1 className="type-subtitle">{item.title}</h1>
         <p>{workLine(item)}</p>
       </header>
       <ComparePhoto work={item} className={styles.photo} />
@@ -94,7 +94,7 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-[12vw]">
-      <h1 className="type-title">없는 사례예요.</h1>
+      <h1 className="type-subtitle">없는 사례예요.</h1>
       <Link href="/works" className={`${airButton()} mt-[1.6em]`}>
         {siteCopy.nav.works} 보기
       </Link>

@@ -1,7 +1,7 @@
 'use client'
 
 import { duration, siteCopy } from '@/lib/site'
-import { PageTitle, useContent } from '@/services/app/_components'
+import { PageTitle, Title, useContent } from '@/services/app/_components'
 import styles from './process.module.css'
 
 export default function ProcessPage() {
@@ -9,7 +9,7 @@ export default function ProcessPage() {
   const { cover, steps } = process
   return (
     <>
-      <PageTitle>{siteCopy.nav.process}</PageTitle>
+      <PageTitle lines={siteCopy.titles.process} lead={siteCopy.nav.process} />
       <section className={styles.cover}>
         <img
           src={cover.image.url}
@@ -19,7 +19,7 @@ export default function ProcessPage() {
           fetchPriority="high"
         />
         <div>
-          <h2 className="type-title">{cover.title}</h2>
+          <h2 className="type-subtitle">{cover.title}</h2>
           <p className="type-body">{cover.body}</p>
         </div>
       </section>
@@ -28,7 +28,7 @@ export default function ProcessPage() {
           <li key={title} id={`s${index + 1}`}>
             <div>
               <span aria-hidden="true">{index + 1}</span>
-              <h2 className="type-title">{title}</h2>
+              <h2 className="type-subtitle">{title}</h2>
               <p className="type-body">{body}</p>
             </div>
             <img
@@ -42,11 +42,7 @@ export default function ProcessPage() {
         ))}
       </ol>
       <section className={styles.times}>
-        <h2 className="type-title">
-          한 대에
-          <br />
-          걸리는 시간
-        </h2>
+        <Title lines={siteCopy.titles.times} lead={siteCopy.units.each} />
         <div>
           <ul>
             {units.items
