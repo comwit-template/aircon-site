@@ -32,10 +32,8 @@ export function duration(minutes: number): string {
 /** 앞으로 걸릴 시간. 하루를 넘기면 며칠로 말한다. */
 export function timeAmount(minutes: number, dayMinutes: number): string {
   if (minutes <= 0) return ''
-  if (minutes > dayMinutes) return `${Math.ceil(minutes / dayMinutes)}일쯤`
-  const half = round(minutes)
-  if (half < 60) return '30분쯤'
-  return half % 60 ? `${Math.floor(half / 60)}시간 반쯤` : `${half / 60}시간쯤`
+  if (minutes > dayMinutes) return `약 ${Math.ceil(minutes / dayMinutes)}일`
+  return `약 ${duration(round(minutes))}`
 }
 
 /** 13.5 → 오후 1시 반 */
@@ -47,6 +45,6 @@ export function clock(hour: number): string {
 /** 하루 안에 끝나는 일만 끝나는 때를 말한다. */
 export function finishLine(minutes: number, dayMinutes: number, startHour: number): string {
   if (minutes <= 0) return ''
-  if (minutes > dayMinutes) return '하루에 다 못 끝내요. 날짜를 나눠서 갈게요.'
-  return `${clock(startHour)}에 시작하면 ${clock(startHour + round(minutes) / 60)}쯤 끝나요.`
+  if (minutes > dayMinutes) return '여러 날이 필요한 작업입니다. 방문 일정은 상담 후 정합니다.'
+  return `${clock(startHour)}에 시작하면 ${clock(startHour + round(minutes) / 60)}쯤 끝납니다.`
 }

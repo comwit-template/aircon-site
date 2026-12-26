@@ -86,7 +86,7 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
     place: '집',
     unitLabel: '벽걸이 2대, 스탠드 1대',
     // 덮고 치우기 30 + 90 × 2 + 150 = 360분
-    timeLabel: '6시간쯤',
+    timeLabel: '약 6시간',
     dateLabel: '1월 5일 (화) · 오전',
     status: 'new',
     photos: [{ url: `https://assets.invalid/${tickets[0].key}`, width: 800, height: 600 }],
@@ -138,7 +138,7 @@ it('고르지 않고 글로만 적어도, 날짜를 정하지 않아도 받는�
     lines: [],
     timeLabel: '',
     unitLabel: '이동식 에어컨 한 대',
-    dateLabel: '아직 안 정했어요 · 상관없어요',
+    dateLabel: '날짜 미정 · 상관없어요',
   })
 })
 

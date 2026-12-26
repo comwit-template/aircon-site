@@ -60,14 +60,9 @@
   display: block;
 }
 .words p {
-  margin: 1.5em 0 2.1em;
-  font-size: 17px;
-}
-.words p span {
-  border-left: 1px solid #17324a59;
-  color: var(--ink-soft);
-  margin-left: 0.9em;
-  padding-left: 0.9em;
+  margin: 1em 0 1.3em;
+  font-size: clamp(21px, 1.65vw, 28px);
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -125,30 +120,20 @@
 
 @media (max-width: 900px) {
   .hero {
-    min-height: calc(100svh - var(--bar) - var(--dock));
+    min-height: clamp(490px, 64svh, 135vw);
   }
   .hero img {
-    object-position: 50% 100%;
+    object-position: 50% 20%;
   }
   .words {
-    padding: max(33svh, 58vw) var(--gutter) 40px;
+    padding: clamp(176px, 50vw, 340px) var(--gutter) 48px;
+  }
+  .words h1 {
+    font-size: clamp(44px, 12vw, 72px);
   }
   .words p {
-    display: grid;
-    margin: 1.1em 0 0;
-    font-size: 16px;
-    max-width: 13.5em;
-    gap: 6px;
-    text-wrap: balance;
-  }
-  .words p span {
-    border: 0;
-    margin: 0;
-    padding: 0;
-  }
-  /* 문의 단추는 아래 막대에 언제나 있다. */
-  .words a {
-    display: none;
+    margin: 0.9em 0 1.2em;
+    font-size: clamp(17px, 4.6vw, 22px);
   }
   .wind {
     top: 24%;

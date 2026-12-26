@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import type { ImageAsset } from '@/lib/image'
 import { siteCopy } from '@/lib/site'
 import { airButton, useContent } from '@/services/app/_components'
@@ -32,13 +31,10 @@ export function Hero() {
           <span>{hero.headline[0]}</span>
           <span>{hero.headline[1]}</span>
         </h1>
-        <p>
-          {hero.lead}
-          <span>{company.area}</span>
-        </p>
-        <Link href="/contact" className={airButton()}>
-          {siteCopy.nav.contact}
-        </Link>
+        <p>{company.area} {hero.lead}</p>
+        <a href="#units" className={airButton()}>
+          {siteCopy.units.check}
+        </a>
       </div>
     </section>
   )

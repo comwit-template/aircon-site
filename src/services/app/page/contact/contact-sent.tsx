@@ -36,23 +36,23 @@ export function ContactSent({
   return (
     <section>
       <h2 ref={title} tabIndex={-1} className="type-subtitle outline-none">
-        {sampleSite ? '이렇게 접수돼요.' : '문의를 받았어요.'}
+        {sampleSite ? '문의 내용 확인' : '예약 문의를 접수했습니다.'}
       </h2>
       <p className="type-body mt-[0.8em]">
         {sampleSite
-          ? '견본 홈페이지라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
-          : '적어 주신 번호로 연락드릴게요.'}
+          ? '입력한 내용은 이 브라우저에만 남습니다. 업체에 문의나 사진을 보내지 않았으며 예약도 확정되지 않았습니다.'
+          : '아직 예약이 확정되지 않았습니다. 입력하신 번호로 연락드려 방문 일정을 조율합니다.'}
       </p>
       {sent.failedPhotos ? (
         <p role="alert" className="mt-3 text-[16px] text-destructive-strong">
-          사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
+          사진 {sent.failedPhotos}장을 {sampleSite ? '읽지 못했습니다.' : '첨부하지 못했습니다. 통화할 때 알려 주세요.'}
         </p>
       ) : null}
       <dl className="mt-10 border-t border-ink text-[16px]">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-6 border-b border-hairline py-4">
             <dt className="shrink-0 text-ink-soft">{label}</dt>
-            <dd className="text-right">{value}</dd>
+            <dd className="min-w-0 text-right wrap-anywhere">{value}</dd>
           </div>
         ))}
       </dl>
@@ -62,7 +62,7 @@ export function ContactSent({
         className={`${airButton({ tone: 'line' })} mt-9`}
         onClick={onReset}
       >
-        다른 문의 하기
+        새 문의 작성
       </Button>
     </section>
   )

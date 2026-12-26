@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
-import { sampleSite } from '@/lib/site-mode'
 import { useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
 
@@ -53,9 +52,6 @@ export function Footer() {
             <span>{company.address}</span>
             {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
           </p>
-          {sampleSite ? (
-            <small>업체 정보와 세척 사례는 견본이고, 사진은 AI로 만들었어요.</small>
-          ) : null}
         </address>
       </div>
     </footer>

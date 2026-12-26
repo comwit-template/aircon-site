@@ -22,7 +22,7 @@ export function VisitTime({
   if (!time) return className ? null : <StepPhoto {...process.steps.at(-1)!.image} />
   return (
     <div role="status" className={cn(styles.time, className)}>
-      <span>{siteCopy.units.time}</span>
+      <span>{siteCopy.units.time}{units.visitMinutes ? ' · 준비 및 정리 포함' : ''}</span>
       <strong>{time}</strong>
       <p>{finish(half)}</p>
       <small>{units.note}</small>

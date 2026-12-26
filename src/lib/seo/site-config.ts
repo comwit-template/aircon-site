@@ -11,7 +11,7 @@ export const siteConfig = {
   title: "SUNDAY AIR | 에어컨 세척 · 예약 문의",
   /** Default description for search results and OG. */
   description:
-    "벽걸이, 스탠드, 천장형, 창문형 에어컨을 분해해서 씻어요. 우리 집 에어컨을 눌러 담으면 대략 걸리는 시간을 보여 드리고, 원하는 날짜로 예약 문의를 받아요.",
+    "서울·경기 에어컨 분해 세척. 벽걸이, 스탠드, 천장형, 창문형 중 기종과 대수를 선택하면 준비와 정리를 포함한 예상 작업 시간을 확인할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

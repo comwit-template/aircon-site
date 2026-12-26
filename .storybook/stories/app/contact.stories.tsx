@@ -18,7 +18,7 @@ export const Missing: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(await canvas.findByRole('button', { name: '예약 문의 보내기' }))
-    await expect(await canvas.findByText('세척할 에어컨을 눌러서 골라 주세요.')).toBeVisible()
+    await expect(await canvas.findByText('기종을 선택하거나 아래에 설명을 적어 주세요.')).toBeVisible()
     await expect(canvas.getByText('지역을 적어 주세요.')).toBeVisible()
     await expect(inquiry.create).not.toHaveBeenCalled()
   },

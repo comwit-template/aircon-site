@@ -20,6 +20,6 @@ export const Picked: Story = {
     for (const { name } of sampleData.content.units.items.slice(0, 2))
       await userEvent.click(await canvas.findByRole('button', { name: `${name} 담기` }))
     await expect(await canvas.findByText('이대로 예약 문의')).toBeVisible()
-    await expect(canvas.getByRole('status')).toHaveTextContent('쯤')
+    await expect(canvas.getByRole('status')).toHaveTextContent(/예상 작업 시간.*약 /)
   },
 }

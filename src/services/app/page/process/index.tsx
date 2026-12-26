@@ -63,7 +63,7 @@ export default function ProcessPage() {
           </ul>
           <p>
             {units.visitMinutes
-              ? `방문할 때마다 덮고 치우는 시간이 ${duration(units.visitMinutes)}쯤 더 걸려요. `
+              ? `방문 1회당 준비·정리 시간은 약 ${duration(units.visitMinutes)}입니다. `
               : ''}
             {units.note}
           </p>

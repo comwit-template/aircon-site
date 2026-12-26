@@ -69,7 +69,7 @@ export default function WorkDetail() {
                 router.push('/contact')
               }}
             >
-              같은 에어컨으로 문의하기
+              같은 기종과 대수로 문의하기
               <ArrowRightIcon />
             </Button>
           ) : null}
@@ -94,7 +94,7 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-[12vw]">
-      <h1 className="type-subtitle">없는 사례예요.</h1>
+      <h1 className="type-subtitle">세척 사례를 찾을 수 없습니다.</h1>
       <Link href="/works" className={`${airButton()} mt-[1.6em]`}>
         {siteCopy.nav.works} 보기
       </Link>

@@ -26,11 +26,11 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     throw new ActionError('적은 내용을 다시 확인해 주세요.')
 
   const site = await siteRepository.find()
-  if (!site) throw new ActionError('지금은 문의를 받을 수 없어요. 전화로 문의해 주세요.')
+  if (!site) throw new ActionError('지금은 온라인 문의를 받을 수 없습니다. 전화로 문의해 주세요.')
   const units = inquiryUnits(parsed.data.picks, site.units)
   // 고르는 사이에 종류가 바뀐 경우다. 빠진 채로 받으면 시간이 틀어진다.
   if (units.lines.length !== parsed.data.picks.length)
-    throw new ActionError('에어컨 목록이 바뀌었어요. 화면을 새로 고친 뒤 다시 골라 주세요.')
+    throw new ActionError('에어컨 목록이 바뀌었습니다. 화면을 새로 고친 뒤 다시 골라 주세요.')
 
   const since = new Date(Date.now() - HOUR)
   const [samePhone, all] = await Promise.all([
@@ -38,7 +38,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('문의 접수 한도를 초과했습니다. 전화로 문의해 주세요.')
 
   const id = await inquiryRepository.create(parsed.data, units)
   try {

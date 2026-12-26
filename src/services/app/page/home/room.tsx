@@ -16,11 +16,11 @@ export function Room() {
   const { lines, count, time, finish, actions } = usePicked()
   const shown = units.items.filter((item) => item.shown)
   return (
-    <section className={styles.section}>
+    <section id="units" className={styles.section}>
       <div className={styles.panel}>
-        <Title lines={siteCopy.titles.units} lead={copy.lead} />
-        <div className={styles.summary} data-picked={count > 0}>
-          {count ? (
+        <Title lines={siteCopy.titles.units} lead={copy.invite} />
+        <div className={styles.summary} hidden={!count}>
+          {count > 0 ? (
             <>
               <ul>
                 {lines.map(({ item, count: picked }) => (
@@ -39,7 +39,9 @@ export function Room() {
                 ))}
               </ul>
               <div role="status">
-                <span>{copy.time}</span>
+                <span>
+                  {copy.time} · 총 {count}대{units.visitMinutes ? ' · 준비 및 정리 포함' : ''}
+                </span>
                 <strong>{time}</strong>
                 <p>{finish('오전')}</p>
               </div>
@@ -54,9 +56,7 @@ export function Room() {
               </div>
               <p className={styles.note}>{units.note}</p>
             </>
-          ) : (
-            <p className="type-heading">{copy.invite}</p>
-          )}
+          ) : null}
         </div>
       </div>
       <div className={styles.room}>
@@ -109,7 +109,7 @@ function UnitButton({ item, count, onAdd }: { item: Unit; count: number; onAdd()
             loading="lazy"
             draggable="false"
           />
-          {count ? (
+          {count > 0 ? (
             <span key={count} className={styles.blow} aria-hidden="true">
               <svg className="size-full" viewBox="0 0 100 70" fill="none">
                 <path d="M16 0C8 22 24 34 14 66" />

@@ -145,10 +145,6 @@
   color: var(--ink);
 }
 
-.summary > p:only-child {
-  border-top: 1px solid var(--ink);
-  padding-top: 20px;
-}
 .summary > ul {
   border-top: 1px solid var(--ink);
   font-size: 17px;
@@ -231,9 +227,15 @@
 
 @media (max-width: 900px) {
   .section {
-    gap: 30px;
+    gap: 18px;
     grid-template-columns: 100%;
-    padding: 76px 0;
+    padding: 32px 0 64px;
+  }
+  .panel h2 > span:first-child {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+  .panel h2 > span:last-child {
+    margin-top: 0.6em;
   }
   /* 제목, 방, 고른 것 순서로 놓는다. */
   .panel {

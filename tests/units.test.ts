@@ -18,6 +18,7 @@ const minutes = (counts: Record<string, number>) =>
 
 it('세척 시간에 덮고 치우는 시간을 한 번만 더한다', () => {
   expect(minutes({})).toBe(0)
+  expect(timeAmount(minutes({ wall: 2 }), dayMinutes)).toBe('약 3시간 30분')
   expect(minutes({ wall: 1 })).toBe(120)
   expect(minutes({ wall: 2, stand: 1 })).toBe(360)
   // 관리자가 지운 종류는 조용히 빠진다.
@@ -28,13 +29,13 @@ it('세척 시간에 덮고 치우는 시간을 한 번만 더한다', () => {
 it('걸릴 시간을 30분 단위로 올려 말하고, 하루를 넘기면 날로 말한다', () => {
   const say = (value: number) => timeAmount(value, dayMinutes)
   expect(say(0)).toBe('')
-  expect(say(20)).toBe('30분쯤')
-  expect(say(60)).toBe('1시간쯤')
-  expect(say(61)).toBe('1시간 반쯤')
-  expect(say(120)).toBe('2시간쯤')
-  expect(say(480)).toBe('8시간쯤')
-  expect(say(481)).toBe('2일쯤')
-  expect(say(960)).toBe('2일쯤')
+  expect(say(20)).toBe('약 30분')
+  expect(say(60)).toBe('약 1시간')
+  expect(say(61)).toBe('약 1시간 30분')
+  expect(say(120)).toBe('약 2시간')
+  expect(say(480)).toBe('약 8시간')
+  expect(say(481)).toBe('약 2일')
+  expect(say(960)).toBe('약 2일')
 })
 
 it('시작하는 때에 맞춰 끝나는 때를 말한다', () => {
@@ -43,12 +44,12 @@ it('시작하는 때에 맞춰 끝나는 때를 말한다', () => {
   expect(clock(12)).toBe('오후 12시')
   expect(clock(13.5)).toBe('오후 1시 반')
   expect(finishLine(minutes({ wall: 1 }), dayMinutes, morning)).toBe(
-    '오전 9시에 시작하면 오전 11시쯤 끝나요.',
+    '오전 9시에 시작하면 오전 11시쯤 끝납니다.',
   )
   expect(finishLine(minutes({ stand: 1, wall: 1 }), dayMinutes, afternoon)).toBe(
-    '오후 1시에 시작하면 오후 5시 반쯤 끝나요.',
+    '오후 1시에 시작하면 오후 5시 반쯤 끝납니다.',
   )
-  expect(finishLine(481, dayMinutes, morning)).toContain('나눠서')
+  expect(finishLine(481, dayMinutes, morning)).toContain('여러 날')
   expect(finishLine(0, dayMinutes, morning)).toBe('')
 })
 

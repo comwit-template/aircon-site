@@ -226,7 +226,7 @@ export function ContactForm({
         ) : null}
         {sampleSite ? (
           <p className="mb-3 text-[15px] text-ink-soft">
-            견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
+            문의 내용은 이 브라우저에만 저장합니다. 사진을 업로드하거나 업체에 문의를 보내지 않습니다.
           </p>
         ) : null}
         <Button
@@ -236,7 +236,9 @@ export function ContactForm({
           disabled={inquiry.isSending}
           className={cn(airButton(), 'h-16 w-full text-[18px]')}
         >
-          {inquiry.isSending ? '보내는 중…' : '예약 문의 보내기'}
+          {sampleSite
+            ? inquiry.isSending ? '확인 중…' : '문의 내용 확인'
+            : inquiry.isSending ? '보내는 중…' : '예약 문의 보내기'}
         </Button>
       </div>
     </form>

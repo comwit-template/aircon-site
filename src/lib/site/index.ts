@@ -153,7 +153,7 @@ export function formatPhone(value: string) {
 }
 
 /** 2026-01-05 */
-const day = z.iso.date('날짜를 골라 주세요.')
+const day = z.iso.date('방문 희망일을 선택하거나 날짜 미정을 눌러 주세요.')
 
 export const inquirySchema = z
   .object({
@@ -161,19 +161,19 @@ export const inquirySchema = z
     /** 목록에 없는 에어컨이나 현장 사정. */
     note: z.string().trim().max(200, '200자까지 쓸 수 있어요.'),
     area: z.string().trim().min(2, '지역을 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
-    place: z.enum(siteCopy.form.place.options, '어디에 있는지 골라 주세요.'),
+    place: z.enum(siteCopy.form.place.options, '설치 장소를 선택해 주세요.'),
     /** null 은 아직 정하지 않았다는 답이다. */
     wantedDate: day.nullable(),
-    half: z.enum(siteCopy.form.half.options, '오전과 오후 가운데 골라 주세요.'),
+    half: z.enum(siteCopy.form.half.options, '희망 시간대를 선택해 주세요.'),
     phone: z
       .string()
       .transform(formatPhone)
       .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-    agreed: z.literal(true, '동의가 필요해요.'),
+    agreed: z.literal(true, '온라인 문의에는 개인정보 수집·이용 동의가 필요합니다.'),
   })
   .refine(({ picks, note }) => Boolean(picks?.length || note), {
     path: ['picks'],
-    error: '세척할 에어컨을 눌러서 골라 주세요.',
+    error: '기종을 선택하거나 아래에 설명을 적어 주세요.',
     when: () => true,
   })
 export type InquiryInput = z.infer<typeof inquirySchema>

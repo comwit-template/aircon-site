@@ -22,7 +22,7 @@ export function usePicked(sent?: UnitPick[]) {
     lines,
     picks: lines.map(({ item, count }): UnitPick => ({ id: item.id, count })),
     count: countOf(lines),
-    /** 3시간 반쯤 */
+    /** 약 3시간 30분 */
     time: timeAmount(minutes, units.dayMinutes),
     /** 고른 시간대에 시작하면 언제 끝나는지. 상관없다고 했으면 말하지 않는다. */
     finish: (half: InquiryInput['half'] | '') =>
